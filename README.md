@@ -62,7 +62,7 @@ Company ──┬──> User ──┐
 | &nbsp;&nbsp;— Fase 3: Validação obrigatória no create/update    | ✅ |
 | &nbsp;&nbsp;— Fase 4: JWT payload com `company_id`              | ✅ |
 | &nbsp;&nbsp;— Fase 5: Filtro automático por empresa logada (findAll/findById/update/delete) | ✅ |
-| Front-end (chat/React)            | ⏳ Planejado                     |
+| Front-end (React)                 | ✅ Em desenvolvimento — [instant-desk-front](https://github.com/Phcode007/instant-desk-front) |
 
 ## Convenções do projeto
 
@@ -159,7 +159,7 @@ Os testes usam um banco SQLite em memória (`better-sqlite3`), isolado do banco 
 
 | Recurso    | Rotas                                                                 |
 |------------|------------------------------------------------------------------------|
-| Ticket     | `GET /tickets`, `GET /tickets/:id`, `GET /tickets/descricao/:descricao`, `POST /tickets`, `PUT /tickets`, `DELETE /tickets/:id` |
+| Ticket     | `GET /tickets`, `GET /tickets/stats` (ADMIN), `GET /tickets/:id`, `GET /tickets/descricao/:descricao`, `POST /tickets`, `PUT /tickets`, `DELETE /tickets/:id` |
 | Category   | `GET /category`, `GET /category/:id`, `POST /category`, `PUT /category`, `DELETE /category/:id` |
 | Priority   | `GET /priorities`, `GET /priorities/:id`, `POST /priorities`, `PUT /priorities`, `DELETE /priorities/:id` |
 | User       | `GET /users/all`, `GET /users/:id`, `POST /users/cadastrar` (público), `PUT /users/atualizar` |
@@ -245,8 +245,14 @@ Build command configurado no Render: `npm install --include=dev; npm run build` 
 - [x] Multi-tenancy — Company: filtro automático de dados por empresa logada
 - [x] CRUD de Comment (vinculado a Ticket e User)
 - [x] CRUD de Attachment (vinculado a Comment)
-- [ ] Front-end em React consumindo a API (interface de chat/atendimento)
+- [x] Front-end em React consumindo a API — repositório [instant-desk-front](https://github.com/Phcode007/instant-desk-front) (em desenvolvimento)
 
 ## Autor
 
-Paulo — projeto desenvolvido para fins de aprendizado em NestJS, TypeORM, PostgreSQL, multi-tenancy e (em breve) React.
+**Paulo Henrique Belarmino Santos** — Desenvolvedor Full Stack Júnior com foco em Backend.
+
+- LinkedIn: [paulo-henrique-belarmino-ads](https://www.linkedin.com/in/paulo-henrique-belarmino-ads/)
+- Portfólio: [portifolio-pag.vercel.app](https://portifolio-pag.vercel.app)
+- GitHub: [@Phcode007](https://github.com/Phcode007)
+
+Projeto desenvolvido para fins de aprendizado em NestJS, TypeORM, PostgreSQL, multi-tenancy e React.
