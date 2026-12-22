@@ -22,7 +22,7 @@ export class AuthService {
   ) {}
 
   async validateUser(username: string, password: string): Promise<User | null> {
-    const buscaUser = await this.userService.findByUsuario(username);
+    const buscaUser = await this.userService.findByUsuarioComSenha(username);
 
     if (!buscaUser)
       throw new HttpException('Usuário não encontrado!', HttpStatus.NOT_FOUND);

@@ -28,7 +28,7 @@ export class User {
   usuario!: string;
 
   @MinLength(8)
-  @Column({ length: 255, nullable: false })
+  @Column({ length: 255, nullable: false, select: false })
   @ApiProperty()
   senha!: string;
 

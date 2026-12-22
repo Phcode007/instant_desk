@@ -36,6 +36,17 @@ export class UserService {
     );
   }
 
+  async findByUsuarioComSenha(usuario: string): Promise<User | undefined> {
+    return (
+      (await this.userRepository
+        .createQueryBuilder('user')
+        .addSelect('user.senha')
+        .leftJoinAndSelect('user.company', 'company')
+        .where('user.usuario = :usuario', { usuario })
+        .getOne()) ?? undefined
+    );
+  }
+
   async findForAuthentication(id: number): Promise<User | null> {
     return this.userRepository
       .createQueryBuilder('user')
