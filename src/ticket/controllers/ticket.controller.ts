@@ -47,6 +47,17 @@ export class TicketController {
     return this.ticketService.findAll(companyId, page, limit, userId, role);
   }
 
+  @Get('/stats')
+  @UseGuards(RolesGuard)
+  @Roles(UserRole.ADMIN)
+  @HttpCode(HttpStatus.OK)
+  getStats(
+    @CompanyId() companyId: number | null,
+    @CurrentRole() role: UserRole | null,
+  ): Promise<TicketStats> {
+    return this.ticketService.getStats(companyId, role);
+  }
+
   @Get('/:id')
   @HttpCode(HttpStatus.OK)
   findById(
@@ -74,16 +85,6 @@ export class TicketController {
     );
   }
 
-  @Get('/stats')
-  @UseGuards(RolesGuard)
-  @Roles(UserRole.ADMIN)
-  @HttpCode(HttpStatus.OK)
-  getStats(
-    @CompanyId() companyId: number | null,
-    @CurrentRole() role: UserRole | null,
-  ): Promise<TicketStats> {
-    return this.ticketService.getStats(companyId, role);
-  }
   @Post()
   @HttpCode(HttpStatus.CREATED)
   create(
